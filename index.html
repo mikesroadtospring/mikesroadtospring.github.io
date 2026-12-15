@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike's Road to Spring</title>
 <meta name="claude:search" content="A one-screen countdown tracker of 40 numbered circles, like an advent calendar, under a bold retro headline and an illustrated spring road. Each finished session gets a tap, a green check, confetti and an encouraging message, with bigger celebrations at milestones and a finale at 40. A road-style progress bar with mile markers runs to a spring sun.">
+<link rel="manifest" href="manifest.json" id="mf">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mike's Road">
+<meta name="theme-color" content="#7fc8ef">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 <style>
@@ -39,6 +46,7 @@ button{font:inherit;color:inherit}
 
 </style>
 <header class="top">
+  <button class="bell" id="bell" hidden aria-label="Turn on alerts"></button>
   <h1 class="brand"><span class="mikes">Mike's</span><span class="rts">Road to Spring</span></h1>
   <div class="stat" id="stat"></div>
   <div class="inner">
@@ -114,6 +122,18 @@ button{font:inherit;color:inherit}
  </div>
 </main>
 
+<style>
+.top>.bell{position:absolute;top:12px;right:12px;width:50px;height:50px;border-radius:50%;border:3px solid var(--ink);background:#fff;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 3px 0 var(--ink);z-index:3}
+.top>.bell[hidden]{display:none}
+.bell svg{width:26px;height:26px}
+.bell.on{background:var(--gold)}
+.bell.on::after{content:"";position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:var(--go);border:2px solid #fff}
+.bell:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.steps{margin:0 0 18px;padding:0;list-style:none;text-align:left;font-size:18px}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:7px 0}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:16px}
+.steps svg{width:20px;height:20px;vertical-align:-4px}
+</style>
 <style>
 .cheer{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
 .cheer:empty{display:none}
@@ -196,7 +216,7 @@ async function load(){
     st = {done: row.done, dates: row.dates || {}}; save(); render();
     seen = row.done; lset(SEENK, seen);
     if (row.done >= TOTAL){ welcomeDone(); finale(); }
-    else if (row.done > 0){ show('<div class="big">' + row.done + '</div><h2>Mike\'s on the road!</h2><p>' + row.done + ' treatments down, ' + (TOTAL - row.done) + ' to go. Every check mark is one he finished.</p>' + cheerBtns()); burst(120); }
+    else if (row.done > 0){ show('<div class="big">' + row.done + '</div><h2>Mike\'s on the road!</h2><p>' + row.done + ' treatments down, ' + (TOTAL - row.done) + ' to go. Every check mark is one he finished.' + (bellUseful() ? ' Tap the bell up top to get a heads-up when he checks one off.' : '') + '</p>' + cheerBtns()); burst(120); }
     return;
   }
   if (row.done > st.done) return catchUp(st.done, row);
@@ -232,6 +252,7 @@ async function push(prev){
     const r = await fetch(SB + '/rest/v1/rpc/road_set_progress', {method: 'POST', headers: H,
       body: JSON.stringify({p_id: RID, p_key: EDITKEY, p_done: st.done, p_dates: st.dates})});
     if (!r.ok) throw 0;
+    fetch(SB + '/functions/v1/road-notify', {method: 'POST', headers: H, body: JSON.stringify({id: RID, key: EDITKEY})}).catch(() => {});
   } catch(e) {
     st = prev; save(); render(); hide();
     show('<h2>Not saved</h2><p>Could not reach the internet. Check your connection and tap again.</p><button class="btn" data-a="ok">OK</button>');
@@ -268,6 +289,7 @@ function render(pop){
   $('note').textContent = fin ? 'Riding season is yours.' : left === 1 ? 'One to go. You can see the sun.' : pick(n >= TOTAL/2 ? notes : earlyNotes, n)(left);
   $('hint').textContent = fin ? 'All 40 in the rear view mirror. Well done, Mike.' : EDIT ? 'Tap the glowing circle after each treatment.' : 'Cheering Mike on, one treatment at a time.';
   $('share').hidden = !EDIT;
+  if (typeof paintBell === 'function' && $('bell').innerHTML) paintBell();
   document.querySelectorAll('.bloom').forEach(g => g.style.opacity = Math.min(1, n / TOTAL * 1.4));
   const order = Array.from({length: TOTAL}, (_, i) => {
     if (V !== 'C') return i + 1;
@@ -401,6 +423,74 @@ async function cheer(btn){
 }
 $('cheer').addEventListener('click', e => { const b = e.target.closest('[data-a="cheer"]'); if (b) cheer(b); });
 
+/* alerts */
+const VAPID = 'BLdE3fenjYphtBid7J_ST54w1Te9tYxC3o7CCUe0qiK6auUYd2dO-RTigPhL6luTgXTT3P6zc5UfMoGAtzDbNaQ';
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const PUSH_OK = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+function bellUseful(){ return !EDIT && st.done < TOTAL && (PUSH_OK || IOS); }
+const bellSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="#1f2a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>';
+let swReg = null, bellOn = false;
+function paintBell(){
+  const b = $('bell');
+  b.hidden = !bellUseful();
+  b.innerHTML = bellSvg;
+  b.classList.toggle('on', bellOn);
+  b.setAttribute('aria-label', bellOn ? 'Alerts are on. Tap to turn off' : 'Turn on alerts');
+}
+async function initBell(){
+  if (EDIT){ const m = $('mf'); if (m) m.remove(); return; }
+  if (PUSH_OK){
+    try {
+      swReg = await navigator.serviceWorker.register('sw.js');
+      const sub = await swReg.pushManager.getSubscription();
+      bellOn = !!sub && Notification.permission === 'granted';
+    } catch(e) {}
+  }
+  paintBell();
+}
+function b64ToBytes(b){ const p = '='.repeat((4 - b.length % 4) % 4); const raw = atob((b + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(raw, c => c.charCodeAt(0)); }
+const shareIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="#1f2a1c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+async function bellTap(){
+  if (bellOn){
+    try {
+      const sub = swReg && await swReg.pushManager.getSubscription();
+      if (sub){
+        fetch(SB + '/rest/v1/rpc/road_push_unsubscribe', {method: 'POST', headers: H, body: JSON.stringify({p_endpoint: sub.endpoint})}).catch(() => {});
+        await sub.unsubscribe();
+      }
+    } catch(e) {}
+    bellOn = false; paintBell();
+    show('<h2>Alerts are off</h2><p>You can still check in anytime. Tap the bell to turn them back on.</p><button class="btn" data-a="ok">OK</button>');
+    return;
+  }
+  if (IOS && !STANDALONE){
+    show('<h2>Get alerts on iPhone</h2><p>iPhone only sends alerts to pages on your Home Screen. It takes 3 taps:</p><ol class="steps"><li><b>1</b><span>Tap the Share button ' + shareIcon + ' at the bottom of Safari.</span></li><li><b>2</b><span>Scroll down and tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</span></li><li><b>3</b><span>Open <strong>Mike\'s Road</strong> from your Home Screen and tap the bell.</span></li></ol><button class="btn" data-a="ok">Got it</button>');
+    return;
+  }
+  if (!PUSH_OK || !swReg){
+    show('<h2>Alerts aren\'t available here</h2><p>This browser can\'t get alerts. You can still check in anytime with this link.</p><button class="btn" data-a="ok">OK</button>');
+    return;
+  }
+  let perm = Notification.permission;
+  if (perm === 'default'){ try { perm = await Notification.requestPermission(); } catch(e) {} }
+  if (perm !== 'granted'){
+    show('<h2>Alerts are blocked</h2><p>Notifications are turned off for this site in your phone\'s settings. Turn them on there, then tap the bell again.</p><button class="btn" data-a="ok">OK</button>');
+    return;
+  }
+  try {
+    const sub = (await swReg.pushManager.getSubscription()) || await swReg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID)});
+    const j = sub.toJSON();
+    const r = await fetch(SB + '/rest/v1/rpc/road_push_subscribe', {method: 'POST', headers: H, body: JSON.stringify({p_id: RID, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth})});
+    if (!r.ok) throw 0;
+    bellOn = true; paintBell();
+    show('<div class="big" style="font-size:64px">' + '<span style="display:inline-block;width:70px">' + bellSvg + '</span></div><h2>Alerts are on!</h2><p>You\'ll get a heads-up each time Mike checks one off. Tap the bell anytime to turn them off.</p><button class="btn" data-a="ok">Great</button>');
+  } catch(e) {
+    show('<h2>Couldn\'t turn on alerts</h2><p>Check your connection and tap the bell again.</p><button class="btn" data-a="ok">OK</button>');
+  }
+}
+$('bell').addEventListener('click', bellTap);
+
 /* confetti */
 const cv = $('fx'), ctx = cv.getContext('2d');
 const colors = ['#ff8a1f','#2f9e44','#ffd84d','#4dabf7','#f06595','#ffffff'];
@@ -430,6 +520,7 @@ function tick(t){
 }
 
 render();
+initBell();
 renderCheer();
 loadCheers();
 setInterval(loadCheers, 60000);
