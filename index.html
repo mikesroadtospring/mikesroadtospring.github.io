@@ -4,123 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mike's Road to Spring</title>
-<meta name="claude:search" content="A one-screen countdown tracker of 40 numbered circles, like an advent calendar, set over an illustrated spring scene with a winding road, hills, trees and a bright sun. Each time a session is finished the person taps the next circle, it turns green with a check, confetti and an encouraging message appear, and the scene slowly turns from late winter to full spring. Big friendly type for easy use on a phone.">
+<meta name="claude:search" content="A one-screen countdown tracker of 40 numbered circles, like an advent calendar, under a bold retro headline and an illustrated spring road. Each finished session gets a tap, a green check, confetti and an encouraging message, with bigger celebrations at milestones and a finale at 40. A road-style progress bar with mile markers runs to a spring sun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@700;800;900&family=Pacifico&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#22301f;--soft:#56624f;--sun:#ff8a1f;--go:#2f9e44;--line:#c9d3bf;--panel:rgba(255,253,246,.86)}
+:root{color-scheme:light;--ink:#1f2a1c;--soft:#5b6655;--sun:#ff8a1f;--gold:#ffc53d;--go:#2f9e44;--go2:#51cf66;--deep:#1d5e2b}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:#bfe3f5;color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:700 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;background:#fff}
 button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<style>
-.scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-.cloud{animation:drift 60s linear infinite}
-@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(460px)}}
-.snow,.bloom{transition:opacity 1.2s ease}
-</style>
-<svg class="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f2"/><stop offset=".55" stop-color="#d6effa"/><stop offset="1" stop-color="#fff2d6"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="400" height="800" fill="url(#sky)"/>
-  <circle cx="330" cy="300" r="110" fill="url(#glow)"/>
-  <circle cx="330" cy="300" r="40" fill="#ffc53d"/>
-  <g class="cloud" opacity=".9"><ellipse cx="40" cy="120" rx="46" ry="16" fill="#fff"/><ellipse cx="62" cy="108" rx="26" ry="16" fill="#fff"/></g>
-  <g class="cloud" style="animation-duration:90s;animation-delay:-40s" opacity=".8"><ellipse cx="20" cy="190" rx="38" ry="12" fill="#fff"/><ellipse cx="38" cy="181" rx="20" ry="12" fill="#fff"/></g>
-  <!-- far hills -->
-  <path d="M0 410 C 60 370 120 380 180 400 C 240 420 300 360 400 380 L400 800 L0 800Z" fill="#a8d672"/>
-  <g class="snow"><ellipse cx="70" cy="392" rx="40" ry="7" fill="#fff"/><ellipse cx="340" cy="378" rx="34" ry="6" fill="#fff"/></g>
-  <!-- near hills -->
-  <path d="M0 470 C 80 430 150 455 200 465 C 260 478 330 430 400 450 L400 800 L0 800Z" fill="#79c05a"/>
-  <path d="M0 560 C 90 520 140 540 200 560 C 270 585 330 520 400 540 L400 800 L0 800Z" fill="#5fae45"/>
-  <g class="snow"><ellipse cx="40" cy="548" rx="44" ry="9" fill="#fff"/><ellipse cx="360" cy="535" rx="40" ry="8" fill="#fff"/><ellipse cx="110" cy="470" rx="30" ry="6" fill="#fff"/></g>
-  <!-- trees -->
-  <g><rect x="58" y="430" width="5" height="22" fill="#7a5233"/><circle cx="60" cy="420" r="18" fill="#3f8f3a"/></g>
-  <g><rect x="335" y="420" width="5" height="22" fill="#7a5233"/><circle cx="337" cy="408" r="20" fill="#3f8f3a"/></g>
-  <g><rect x="22" y="520" width="7" height="34" fill="#7a5233"/><circle cx="25" cy="502" r="26" fill="#2f7d33"/></g>
-  <g><rect x="368" y="500" width="7" height="34" fill="#7a5233"/><circle cx="371" cy="482" r="26" fill="#2f7d33"/></g>
-  <g class="bloom"><circle cx="16" cy="496" r="4" fill="#ffd1e0"/><circle cx="34" cy="508" r="4" fill="#ffd1e0"/><circle cx="364" cy="474" r="4" fill="#ffd1e0"/><circle cx="378" cy="490" r="4" fill="#ffd1e0"/><circle cx="54" cy="414" r="3" fill="#ffd1e0"/><circle cx="342" cy="402" r="3" fill="#ffd1e0"/></g>
-  <!-- road -->
-  <path d="M206 440 C 236 470 250 500 214 540 C 170 590 130 650 90 800 L 320 800 C 290 680 250 610 262 560 C 280 500 248 470 212 440Z" fill="#6a6560"/>
-  <path d="M209 444 C 240 476 250 505 236 540 C 210 590 195 680 205 800" fill="none" stroke="#ffd84d" stroke-width="4" stroke-dasharray="14 14"/>
-  <!-- flowers -->
-  <g class="bloom">
-    <g fill="#ff6b6b"><circle cx="40" cy="640" r="5"/><circle cx="72" cy="700" r="5"/><circle cx="350" cy="660" r="5"/><circle cx="330" cy="720" r="5"/></g>
-    <g fill="#ffd43b"><circle cx="20" cy="690" r="5"/><circle cx="60" cy="760" r="5"/><circle cx="375" cy="700" r="5"/><circle cx="355" cy="770" r="5"/><circle cx="150" cy="600" r="4"/></g>
-    <g fill="#b197fc"><circle cx="100" cy="620" r="4"/><circle cx="300" cy="610" r="4"/><circle cx="380" cy="620" r="4"/><circle cx="12" cy="610" r="4"/></g>
-  </g>
-</svg>
+<body class="C">
 
 <style>
-main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:16px 14px 20px;min-height:100%;display:flex;flex-direction:column;gap:12px}
-.panel{background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:24px;padding:14px 14px 12px;box-shadow:0 6px 24px rgba(30,60,20,.15)}
-header{text-align:center}
-h1{margin:0;font-size:clamp(28px,7.5vw,38px);font-weight:900;line-height:1.05}
-.count{margin:6px 0 0;font-size:clamp(20px,5.5vw,26px);font-weight:800;color:var(--soft)}
-.count b{color:var(--ink);font-size:1.5em}
-.road{position:relative;height:46px;margin:10px 40px 0 8px}
-.track{position:absolute;inset:14px 0;background:#5b5249;border-radius:10px;overflow:hidden}
-.track::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed #ffd84d;transform:translateY(-50%)}
-.fill{position:absolute;inset:0 auto 0 0;background:var(--go);border-radius:10px;transition:width .8s ease;z-index:1}
-.sunmark{position:absolute;right:-40px;top:1px;width:44px;height:44px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(255,138,31,.3);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff}
-.rider{position:absolute;top:0;width:30px;height:46px;transform:translateX(-50%);transition:left .8s ease;z-index:2}
-.note{text-align:center;margin:8px 0 0;color:var(--ink);font-size:18px;font-weight:800}
+.top{position:relative;text-align:center;padding:18px 16px 74px;overflow:hidden;background:linear-gradient(#7fc8ef,#bfe6fa 55%,#fff1cf)}
+.top>.band{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px}
+.top .bar{margin-top:12px}
+.top .note{margin:4px 0 0}
+.top>*{position:relative}
+.top .scene{position:absolute;inset:0;width:100%;height:100%}
+.brand{margin:0;line-height:1}
+.mikes{display:block;font:400 clamp(40px,12vw,54px)/1.05 Pacifico,cursive;color:var(--deep);transform:rotate(-4deg);margin-bottom:-2px}
+.rts{display:block;font:400 clamp(28px,8.6vw,40px)/1 'Bowlby One',Impact,sans-serif;color:#fff;letter-spacing:.01em;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--sun)}
+.stat{isolation:isolate;z-index:1;display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.num{font:400 clamp(44px,13vw,58px)/1 'Bowlby One',Impact,sans-serif;color:var(--ink)}
+.num small{font-size:.45em;color:var(--soft)}
+.pill{background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-weight:900;font-size:18px}
+.stat.fin .num{color:#fff;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:4px 4px 0 var(--go);position:relative}
+.stat.fin .pill{background:var(--gold);color:var(--ink)}
+.burst{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;background:repeating-conic-gradient(rgba(255,197,61,.55) 0 10deg,transparent 10deg 20deg);z-index:-1;animation:spin 18s linear infinite;mask:radial-gradient(circle,#000 40%,transparent 70%);-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%)}
+@keyframes spin{to{transform:rotate(1turn)}}
+
 </style>
-<main>
-<section class="panel">
-  <header>
-    <h1>Mike's Road to Spring</h1>
-    <p class="count" id="count"></p>
-  </header>
-  <div class="road" aria-hidden="true">
-    <div class="track"><div class="fill" id="fill"></div></div>
-    <svg class="rider" id="rider" viewBox="0 0 30 46"><circle cx="15" cy="23" r="12" fill="#fff" stroke="#22301f" stroke-width="3"/><path d="M9 23l4 4 8-8" fill="none" stroke="#2f9e44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div class="sunmark">40</div>
+<header class="top">
+  <h1 class="brand"><span class="mikes">Mike's</span><span class="rts">Road to Spring</span></h1>
+  <div class="stat" id="stat"></div>
+  <div class="inner">
+  <div class="bar" aria-hidden="true">
+    <div class="road"><div class="fill" id="fill"></div></div>
+    <div class="marker" id="marker"></div>
+    <div class="goal">40</div>
+    <div class="posts"><span style="left:0">0</span><span style="left:25%">10</span><span style="left:50%">20</span><span style="left:75%">30</span></div>
   </div>
   <p class="note" id="note"></p>
-</section>
+  </div>
+  <svg class="band" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="318" cy="44" r="40" fill="#ffd56b" opacity=".35"/>
+    <circle cx="318" cy="44" r="20" fill="#ffc53d"/>
+    <path d="M0 40 C50 24 100 28 150 36 C200 44 240 24 290 28 C340 32 370 38 400 30 L400 80 L0 80Z" fill="#9ccbb0"/>
+    <g fill="#4f8a66"><path d="M34 34l5-12 5 12z"/><path d="M44 35l4-9 4 9z"/><path d="M228 30l5-12 5 12z"/><path d="M362 33l5-12 5 12z"/></g>
+    <path d="M0 58 C60 44 120 48 180 54 C240 60 300 42 400 50 L400 80 L0 80Z" fill="#a8d672"/>
+    <g><rect x="98" y="44" width="3" height="11" fill="#7a5233"/><circle cx="99.5" cy="40" r="9" fill="#3f8f3a"/><circle cx="96" cy="37" r="2" fill="#ffd1e0" class="bloom"/><circle cx="103" cy="41" r="2" fill="#ffd1e0" class="bloom"/></g>
+    <path d="M0 70 C80 60 160 64 220 68 C290 72 340 60 400 64 L400 80 L0 80Z" fill="#7cc35a"/>
+  </svg>
+</header>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
-.cell{aspect-ratio:1;border-radius:50%;border:3px solid var(--line);background:rgba(255,255,255,.82);box-shadow:0 3px 8px rgba(30,60,20,.18);display:grid;place-items:center;font-size:clamp(17px,5vw,24px);font-weight:900;color:var(--soft);padding:0;cursor:default;position:relative}
-.cell.done{background:var(--go);border-color:#fff;color:#fff}
-.cell.done span{font-size:.62em;position:absolute;bottom:14%;opacity:.9}
-.cell.done svg{width:46%;height:46%;margin-bottom:12%}
-.cell.next{border-color:var(--sun);background:#fff1dc;color:var(--ink);cursor:pointer;animation:pulse 1.8s ease-in-out infinite}
+.sheet{position:relative;background:#7cc35a;padding:0 14px 28px;min-height:60vh}
+
+.inner{max-width:520px;margin:0 auto}
+.bar{position:relative;margin:4px 30px 0 6px}
+.road{position:relative;height:30px;border-radius:15px;background:#4d4742;overflow:hidden;box-shadow:inset 0 3px 0 rgba(0,0,0,.25)}
+.fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--go),var(--go2));transition:width .8s ease}
+.road::after{content:"";position:absolute;left:10px;right:10px;top:50%;border-top:3px dashed rgba(255,216,77,.95);transform:translateY(-50%)}
+.posts{position:relative;height:24px;margin-top:4px}
+.posts span{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:900;color:var(--soft)}
+.posts span::before{content:"";display:block;width:3px;height:6px;margin:0 auto 1px;background:currentColor;border-radius:2px}
+.marker{position:absolute;top:-7px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;font:400 16px 'Bowlby One',sans-serif;transition:left .8s ease;z-index:2;box-shadow:0 3px 6px rgba(0,0,0,.25)}
+.goal{position:absolute;right:-30px;top:-12px;width:54px;height:54px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(255,197,61,.35);display:grid;place-items:center;font:400 13px/1 'Bowlby One',sans-serif;color:var(--ink);text-align:center}
+.note{text-align:center;margin:6px 0 14px;font-size:19px;font-weight:900}
+</style>
+<main class="sheet">
+ <div class="inner">
+
+
+<style>
+.gridwrap{position:relative;padding-top:8px}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.grid{gap:14px 12px}
+.cell{position:relative;aspect-ratio:1;border-radius:50%;border:3px dashed #c9d3bf;background:#fff;display:grid;place-items:center;font:900 clamp(18px,5.4vw,24px)/1 Nunito,sans-serif;color:#9aa592;padding:0;cursor:default}
+.cell.todo{border:3px solid #fff;background:#f3f8ee;color:#7d8a74}
+.cell.done{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,var(--go2),var(--go) 60%,#23803a);color:#fff;box-shadow:0 3px 0 #1d6b30,0 5px 10px rgba(0,60,20,.2)}
+.cell.done svg{width:48%;height:48%;margin-bottom:10%}
+.cell.done span{position:absolute;bottom:12%;font-size:.6em}
+.cell.ms::after{content:"★";position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font-size:14px;line-height:24px;text-align:center;border:2px solid #fff}
+.cell.next{border:4px solid var(--sun);background:#fff;color:var(--ink);cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.cell.next em{position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);background:var(--sun);color:#fff;font:900 12px/1 Nunito,sans-serif;font-style:normal;padding:4px 8px;border-radius:999px;letter-spacing:.04em}
 .cell.next:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .cell.last{cursor:pointer}
 .cell.pop{animation:pop .6s ease}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,138,31,.3)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,138,31,.28)}}
 @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
-.gridwrap{padding:4px 6px}
-.share{display:block;margin:10px auto 0;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--go);color:#fff;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(30,60,20,.2)}
+.hint{text-align:center;margin:16px 0 0;font-size:15px;color:var(--soft)}
+.hint{color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.2)}
+.share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;margin:14px auto 0;min-height:54px;border:3px solid var(--ink);border-radius:999px;background:var(--gold);color:var(--ink);font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
 .share[hidden]{display:none}
-.hint{display:table;margin:14px auto 0;padding:6px 14px;border-radius:999px;background:var(--panel);font-size:15px;color:var(--ink)}
+.share svg{width:20px;height:20px}
 </style>
-<section class="gridwrap">
-  <div class="grid" id="grid" role="list"></div>
+  <div class="gridwrap">
+    <svg class="path" id="path" aria-hidden="true"></svg>
+    <div class="grid" id="grid" role="list"></div>
+  </div>
   <p class="hint" id="hint"></p>
-  <button class="share" id="share" hidden>Share with family</button>
-</section>
+  <button class="share" id="share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Share with family &amp; friends</button>
+ </div>
 </main>
 
 <style>
-.veil{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(255,250,235,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:5}
+.veil{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(255,250,235,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:5}
 .veil.on{display:grid}
-.card{background:#fffdf6;border:3px solid var(--sun);border-radius:28px;padding:26px 22px 22px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:pop .5s ease}
-.big{font-size:clamp(56px,18vw,84px);font-weight:900;line-height:1;color:var(--go)}
-.card h2{margin:6px 0 6px;font-size:clamp(26px,7vw,32px);font-weight:900;line-height:1.1}
+.card{background:#fff;border:4px solid var(--ink);border-radius:28px;padding:24px 22px 22px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 0 var(--ink),0 20px 50px rgba(0,0,0,.2);animation:pop .5s ease}
+.big{font:400 clamp(60px,19vw,88px)/1 'Bowlby One',Impact,sans-serif;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:5px 5px 0 var(--go)}
+.card h2{margin:10px 0 6px;font:400 clamp(24px,7vw,30px)/1.1 'Bowlby One',Impact,sans-serif}
 .card p{margin:0 0 18px;font-size:19px;color:var(--soft)}
-.btn{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:var(--sun);color:#fff;font-size:21px;font-weight:900;cursor:pointer}
-.btn.alt{background:transparent;color:var(--soft);min-height:48px;font-size:17px;margin-top:6px}
+.btn{display:block;width:100%;min-height:58px;border:3px solid var(--ink);border-radius:18px;background:var(--sun);color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.btn.alt{background:transparent;border:0;box-shadow:none;color:var(--soft);min-height:48px;font-size:17px;margin-top:6px}
 .btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-.card.finale{border-color:var(--go)}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 </style>
 <div class="veil" id="veil"><div class="card" id="card"></div></div>
@@ -130,11 +132,15 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 {
 const TOTAL = 40, START = 26, KEY = 'roadToSpring.v1';
 const SB = 'https://vkwqmnwdzqfmgeelomek.supabase.co', APIKEY = 'sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx', RID = 'mike';
-const EDITKEY = new URLSearchParams(location.search).get('key') || '';
+const Q = new URLSearchParams(location.search);
+const EDITKEY = Q.get('key') || '';
 const EDIT = !!EDITKEY;
+const V = 'C';
 const VIEWURL = location.origin + location.pathname;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H = {apikey: APIKEY, 'Content-Type': 'application/json'};
+const $ = id => document.getElementById(id);
+const pick = (arr, n) => arr[n % arr.length];
 
 let st = {done: START, dates: {}};
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Number.isInteger(s.done)) st = s; } catch(e) {}
@@ -158,90 +164,87 @@ async function push(prev){
   }
 }
 
-const $ = id => document.getElementById(id);
 const check = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const pick = (arr, n) => arr[n % arr.length];
-
-const lines = [
-  'One more behind you.','Another one in the books.','Steady and strong, Mike.','Chipping away at it.',
-  'That is how it is done.','Nice work today.','Keep rolling.','One step closer to spring.',
-  'Proud of you, Mike.','Look at that progress.','You showed up again.','Mile marker passed.'
-];
+const lines = ['One more behind you.','Another one in the books.','Steady and strong, Mike.','Chipping away at it.','That is how it is done.','Nice work today.','Keep rolling.','One step closer to spring.','Proud of you, Mike.','Look at that progress.','You showed up again.','Mile marker passed.'];
 const buttons = ['Keep rolling','Onward','On to the next one',"Let's ride",'Back on the road'];
-
-const notes = [
-  l => l + ' to go. Home stretch.',
-  l => 'Only ' + l + ' left.',
-  l => l + ' more and the road opens up.',
-  l => 'Down to ' + l + '. Spring is coming.',
-  l => l + ' to go. The snow is melting.',
-  l => 'Just ' + l + ' more miles of road.',
-  l => l + ' left. Keep that throttle steady.'
-];
+const notes = [l => l + ' to go. Home stretch.', l => 'Only ' + l + ' left.', l => l + ' more and the road opens up.', l => 'Down to ' + l + '. Spring is coming.', l => l + ' to go. The snow is melting.', l => 'Just ' + l + ' more miles of road.', l => l + ' left. Keep that throttle steady.'];
 const earlyNotes = [l => l + ' to go.', l => l + ' left on the road.', l => 'One at a time. ' + l + ' to go.'];
 
 function msg(n){
   const left = TOTAL - n;
   if (n === 20) return ['Halfway!', 'Twenty down, twenty to go.'];
-  if (n === 30) return ['Three quarters done!', 'Only ten left, Mike.'];
+  if (n === 30) return ['Three quarters!', 'Only ten left, Mike.'];
   if (n === 35) return ['Final five!', 'You can count the rest on one hand.'];
   if (n === TOTAL - 1) return ['Just one more!', 'The finish line is right there.'];
   if (left < 10) return ['Single digits!', left + ' to go. ' + pick(lines, n)];
   return ['Accomplished!', pick(lines, n) + ' ' + left + ' to go.'];
 }
-
-function today(){ const d = new Date(); return (d.getMonth()+1) + '/' + d.getDate(); }
-
-function season(n){
-  const p = n / TOTAL;
-  document.querySelectorAll('.snow').forEach(g => g.style.opacity = Math.max(0, 1 - p * 1.25));
-  document.querySelectorAll('.bloom').forEach(g => g.style.opacity = Math.min(1, Math.max(0, (p - .3) / .7)));
-}
+const today = () => { const d = new Date(); return (d.getMonth()+1) + '/' + d.getDate(); };
 
 function render(pop){
-  const n = st.done, left = TOTAL - n;
-  $('count').innerHTML = n >= TOTAL ? '<b>All 40</b> complete' : '<b>' + n + '</b> of ' + TOTAL + ' done';
+  const n = st.done, left = TOTAL - n, fin = n >= TOTAL;
+  $('stat').className = 'stat' + (fin ? ' fin' : '');
+  $('stat').innerHTML = fin
+    ? '<div class="num"><i class="burst"></i>ALL 40!</div><span class="pill">Complete</span>'
+    : '<div class="num">' + n + '<small> / 40</small></div><span class="pill">' + left + ' to go</span>';
   const pct = n / TOTAL * 100;
   $('fill').style.width = pct + '%';
-  $('rider').style.left = pct + '%';
-  $('note').textContent = n >= TOTAL ? 'Riding season is yours.' : left === 1 ? 'One to go. You can see the sun.' : pick(n >= TOTAL/2 ? notes : earlyNotes, n)(left);
-  $('hint').textContent = n >= TOTAL ? 'Every single one. Well done, Mike.' : EDIT ? 'Tap the glowing circle after each treatment.' : 'Cheering Mike on, one treatment at a time.';
+  $('marker').style.left = pct + '%';
+  $('marker').textContent = n;
+  $('note').textContent = fin ? 'Riding season is yours.' : left === 1 ? 'One to go. You can see the sun.' : pick(n >= TOTAL/2 ? notes : earlyNotes, n)(left);
+  $('hint').textContent = fin ? 'Every single one. Well done, Mike.' : EDIT ? 'Tap the glowing circle after each treatment.' : 'Cheering Mike on, one treatment at a time.';
   $('share').hidden = !EDIT;
-  season(n);
-  $('grid').innerHTML = Array.from({length: TOTAL}, (_, i) => {
-    const k = i + 1, done = k <= n, next = k === n + 1, last = done && k === n;
-    const cls = 'cell' + (done ? ' done' : '') + (next && EDIT ? ' next' : '') + (last && EDIT ? ' last' : '') + (pop && k === n ? ' pop' : '');
-    const lab = done ? 'Treatment ' + k + ' done' : next && EDIT ? 'Mark treatment ' + k + ' done' : 'Treatment ' + k;
-    return '<button role="listitem" class="' + cls + '" data-k="' + k + '" aria-label="' + lab + '"' + (EDIT && (next || last) ? '' : ' tabindex="-1"') + '>' +
-      (done ? check + '<span>' + k + '</span>' : k) + '</button>';
+  document.querySelectorAll('.bloom').forEach(g => g.style.opacity = Math.min(1, n / TOTAL * 1.4));
+  const order = Array.from({length: TOTAL}, (_, i) => {
+    if (V !== 'C') return i + 1;
+    const r = Math.floor(i / 5), c = i % 5;
+    return r * 5 + (r % 2 ? 5 - c : c + 1);
+  });
+  $('grid').innerHTML = order.map(k => {
+    const done = k <= n, next = k === n + 1 && EDIT, last = done && k === n && EDIT;
+    const cls = 'cell' + (done ? ' done' : '') + (next ? ' next' : '') + (last ? ' last' : '') + (k % 10 === 0 ? ' ms' : '') + (!done && !next ? ' todo' : '') + (pop && k === n ? ' pop' : '');
+    const lab = done ? 'Treatment ' + k + ' done' : next ? 'Mark treatment ' + k + ' done' : 'Treatment ' + k;
+    return '<button role="listitem" class="' + cls + '" data-k="' + k + '" aria-label="' + lab + '"' + (next || last ? '' : ' tabindex="-1"') + '>' +
+      (done ? check + '<span>' + k + '</span>' : k + (next ? '<em>TAP</em>' : '')) + '</button>';
   }).join('');
+  if (V === 'C') drawPath();
 }
 
-function show(html, finale){
-  const c = $('card');
-  c.className = 'card' + (finale ? ' finale' : '');
-  c.innerHTML = html;
-  $('veil').classList.add('on');
-  const b = c.querySelector('.btn'); if (b) b.focus();
+function drawPath(){
+  const svg = $('path'), wrap = $('path').parentNode, box = wrap.getBoundingClientRect();
+  const pts = [];
+  for (let k = 1; k <= TOTAL; k++){
+    const b = $('grid').querySelector('[data-k="' + k + '"]').getBoundingClientRect();
+    pts.push([b.left - box.left + b.width/2, b.top - box.top + b.height/2]);
+  }
+  let d = 'M' + pts[0];
+  for (let i = 1; i < pts.length; i++){
+    const [x0,y0] = pts[i-1], [x1,y1] = pts[i];
+    if (y1 === y0) d += ' L' + x1 + ',' + y1;
+    else { const dx = x0 > box.width/2 ? 34 : -34; d += ' C' + (x0+dx) + ',' + y0 + ' ' + (x1+dx) + ',' + y1 + ' ' + x1 + ',' + y1; }
+  }
+  svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
+  svg.style.overflow = 'visible';
+  svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#5a544e" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="' + d + '" fill="none" stroke="#ffd84d" stroke-width="3" stroke-dasharray="8 9"/>';
 }
+
+function show(html){ $('card').innerHTML = html; $('veil').classList.add('on'); const b = $('card').querySelector('.btn'); if (b) b.focus(); }
 function hide(){ $('veil').classList.remove('on'); }
 
 function complete(k){
   const prev = JSON.parse(JSON.stringify(st));
   st.done = k; st.dates[k] = today(); save(); render(true); push(prev);
   if (k === TOTAL){
-    show('<div class="big">40</div><h2>You did it, Mike!</h2><p>Every treatment, done. The road is open. Enjoy the ride this spring.</p><button class="btn" data-a="ok">Enjoy the ride</button>', true);
+    show('<div class="big">40</div><h2>You did it, Mike!</h2><p>Every treatment, done. The road is open. Enjoy the ride this spring.</p><button class="btn" data-a="ok">Enjoy the ride</button>');
     finale();
   } else {
     const [h, p] = msg(k);
     show('<div class="big">' + k + '</div><h2>' + esc(h) + '</h2><p>' + esc(p) + '</p><button class="btn" data-a="ok">' + esc(pick(buttons, k)) + '</button>');
-    burst([20,30,35,39].includes(k) ? 220 : 110);
+    burst([10,20,30,35,39].includes(k) ? 220 : 110);
   }
 }
-
-function askUndo(k){
-  show('<h2>Undo number ' + k + '?</h2><p>Only if it was tapped by mistake.</p><button class="btn" data-a="undo">Yes, undo it</button><button class="btn alt" data-a="ok">No, keep it</button>');
-}
+function askUndo(k){ show('<h2>Undo number ' + k + '?</h2><p>Only if it was tapped by mistake.</p><button class="btn" data-a="undo">Yes, undo it</button><button class="btn alt" data-a="ok">No, keep it</button>'); }
 
 $('grid').addEventListener('click', e => {
   const b = e.target.closest('.cell'); if (!b || !EDIT) return;
@@ -251,26 +254,29 @@ $('grid').addEventListener('click', e => {
 });
 $('veil').addEventListener('click', e => {
   const a = e.target.closest('[data-a]');
-  if (a && a.dataset.a === 'undo'){ const prev = JSON.parse(JSON.stringify(st)); delete st.dates[st.done]; st.done--; save(); render(); push(prev); }
   if (a && a.dataset.a === 'copy'){ e.stopPropagation(); navigator.clipboard.writeText(VIEWURL).then(() => { a.textContent = 'Copied!'; }, () => { a.textContent = 'Copy failed'; }); return; }
+  if (a && a.dataset.a === 'undo'){ const prev = JSON.parse(JSON.stringify(st)); delete st.dates[st.done]; st.done--; save(); render(); push(prev); }
   if (a || e.target === $('veil')) hide();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+$('share').addEventListener('click', async () => {
+  const data = {title: "Mike's Road to Spring", text: "Follow Mike's road to spring:", url: VIEWURL};
+  try { if (navigator.share) { await navigator.share(data); return; } } catch(e) { if (e.name === 'AbortError') return; }
+  show('<h2>Share it</h2><p>Send this link to family and friends. They can watch the progress but can\'t change anything.</p><p style="word-break:break-all;color:var(--ink)">' + esc(VIEWURL) + '</p><button class="btn" data-a="copy">Copy link</button><button class="btn alt" data-a="ok">Close</button>');
+});
 
 /* confetti */
 const cv = $('fx'), ctx = cv.getContext('2d');
 const colors = ['#ff8a1f','#2f9e44','#ffd84d','#4dabf7','#f06595','#ffffff'];
 let parts = [], running = false, until = 0;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
-const ro = new ResizeObserver(size); ro.observe(document.body); size();
+function size(){ cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; if (V === 'C') drawPath(); }
+const ro = new ResizeObserver(size); ro.observe(document.body);
 function spawn(n, fromTop){
-  const W = cv.width, H = cv.height, s = devicePixelRatio;
-  for (let i = 0; i < n; i++){
-    parts.push(fromTop
-      ? {x: Math.random()*W, y: -20*s, vx: (Math.random()-.5)*3*s, vy: (2+Math.random()*3)*s, r: (5+Math.random()*6)*s, a: Math.random()*6, va: (Math.random()-.5)*.3, c: colors[i % colors.length]}
-      : {x: W/2, y: H*.45, vx: (Math.random()-.5)*16*s, vy: (-6-Math.random()*12)*s, r: (5+Math.random()*6)*s, a: Math.random()*6, va: (Math.random()-.5)*.3, c: colors[i % colors.length]});
-  }
+  const W = cv.width, Hh = cv.height, s = devicePixelRatio;
+  for (let i = 0; i < n; i++) parts.push(fromTop
+    ? {x: Math.random()*W, y: -20*s, vx: (Math.random()-.5)*3*s, vy: (2+Math.random()*3)*s, r: (5+Math.random()*6)*s, a: Math.random()*6, va: (Math.random()-.5)*.3, c: colors[i % colors.length]}
+    : {x: W/2, y: Hh*.45, vx: (Math.random()-.5)*16*s, vy: (-6-Math.random()*12)*s, r: (5+Math.random()*6)*s, a: Math.random()*6, va: (Math.random()-.5)*.3, c: colors[i % colors.length]});
   if (!running){ running = true; requestAnimationFrame(tick); }
 }
 function burst(n){ if (!calm) spawn(n, false); }
@@ -282,20 +288,13 @@ function tick(t){
   parts = parts.filter(p => p.y < cv.height + 40*s);
   for (const p of parts){
     p.vy += .25*s; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
-    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-    ctx.fillRect(-p.r/2, -p.r/4, p.r, p.r/2); ctx.restore();
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c; ctx.fillRect(-p.r/2, -p.r/4, p.r, p.r/2); ctx.restore();
   }
-  if (parts.length || t < until) requestAnimationFrame(tick);
-  else { running = false; ctx.clearRect(0, 0, cv.width, cv.height); }
+  if (parts.length || t < until) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, cv.width, cv.height); }
 }
 
-$('share').addEventListener('click', async () => {
-  const data = {title: "Mike's Road to Spring", text: "Follow Mike's road to spring:", url: VIEWURL};
-  try { if (navigator.share) { await navigator.share(data); return; } } catch(e) { if (e.name === 'AbortError') return; }
-  show('<h2>Share with family</h2><p>Send this link. People who open it can watch your progress but can\'t change anything.</p><p style="word-break:break-all;color:var(--ink)">' + esc(VIEWURL) + '</p><button class="btn" data-a="copy">Copy link</button><button class="btn alt" data-a="ok">Close</button>');
-});
-
 render();
+if (document.fonts) document.fonts.ready.then(() => { if (V === 'C') drawPath(); });
 load();
 setInterval(load, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
