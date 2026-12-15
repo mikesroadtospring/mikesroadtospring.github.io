@@ -49,6 +49,7 @@ button{font:inherit;color:inherit}
     <div class="posts"><span style="left:0">0</span><span style="left:25%">10</span><span style="left:50%">20</span><span style="left:75%">30</span></div>
   </div>
   <p class="note" id="note"></p>
+  <div class="cheer" id="cheer"></div>
   </div>
   <svg class="band" viewBox="0 0 400 80" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <circle cx="318" cy="44" r="40" fill="#ffd56b" opacity=".35"/>
@@ -114,6 +115,22 @@ button{font:inherit;color:inherit}
 </main>
 
 <style>
+.cheer{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.cheer:empty{display:none}
+.cpill{display:inline-flex;align-items:center;gap:7px;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:900;font-size:17px;box-shadow:0 3px 0 var(--ink)}
+.cpill svg,.cbtn svg{width:20px;height:20px;flex:none}
+.cpill.bump{animation:pop .6s ease}
+.cbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border:3px solid var(--ink);border-radius:999px;background:#ff6b8a;color:#fff;font-size:19px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.cbtn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.cbtn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.csub{font-size:15px;font-weight:800;color:var(--ink)}
+.heart{position:fixed;width:26px;height:26px;pointer-events:none;z-index:7;animation:float 1.6s ease-out forwards}
+@keyframes float{to{transform:translate(var(--dx),-180px) scale(1.4);opacity:0}}
+.dates{list-style:none;margin:0 0 18px;padding:0;text-align:left;font-size:17px}
+.dates li{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:2px dashed #e3e8dc}
+.dates b{font-family:'Bowlby One',sans-serif;font-weight:400}
+</style>
+<style>
 .veil{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(255,250,235,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:5}
 .veil.on{display:grid}
 .card{background:#fff;border:4px solid var(--ink);border-radius:28px;padding:24px 22px 22px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 0 var(--ink),0 20px 50px rgba(0,0,0,.2);animation:pop .5s ease}
@@ -121,6 +138,7 @@ button{font:inherit;color:inherit}
 .card h2{margin:10px 0 6px;font:400 clamp(24px,7vw,30px)/1.1 'Bowlby One',Impact,sans-serif}
 .card p{margin:0 0 18px;font-size:19px;color:var(--soft)}
 .btn{display:block;width:100%;min-height:58px;border:3px solid var(--ink);border-radius:18px;background:var(--sun);color:#fff;font-size:21px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+.btn[data-a=cheer]{background:#ff6b8a}
 .btn.alt{background:transparent;border:0;box-shadow:none;color:var(--soft);min-height:48px;font-size:17px;margin-top:6px}
 .btn:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
@@ -131,8 +149,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 <script>
 {
 const TOTAL = 40, START = 26, KEY = 'roadToSpring.v1';
-const SB = 'https://vkwqmnwdzqfmgeelomek.supabase.co', APIKEY = 'sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx', RID = 'mike';
 const Q = new URLSearchParams(location.search);
+const SB = 'https://vkwqmnwdzqfmgeelomek.supabase.co', APIKEY = 'sb_publishable_Q6eMyyhmaQdL9vuozoLlUg_Buc5UAEx', RID = /^[a-z]{2,20}$/.test(Q.get('id') || '') ? Q.get('id') : 'mike';
 const EDITKEY = Q.get('key') || '';
 const EDIT = !!EDITKEY;
 const V = 'C';
@@ -142,16 +160,72 @@ const H = {apikey: APIKEY, 'Content-Type': 'application/json'};
 const $ = id => document.getElementById(id);
 const pick = (arr, n) => arr[n % arr.length];
 
+const LK = KEY + (RID === 'mike' ? '' : '.' + RID), SEENK = 'roadToSpring.seen.' + RID, CHK = 'roadToSpring.cheersSeen.' + RID;
+const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
+const lset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} };
 let st = {done: START, dates: {}};
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Number.isInteger(s.done)) st = s; } catch(e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
+const cached = lget(LK); if (cached && Number.isInteger(cached.done)) st = cached;
+let seen = EDIT ? null : lget(SEENK);
+if (!EDIT && Number.isInteger(seen) && seen < st.done) st = {done: seen, dates: st.dates};
+const save = () => lset(LK, st);
+let busy = false, firstLoad = true;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DAY = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function fmtDate(s){
+  if (!s) return '';
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (m){ const d = new Date(+m[1], +m[2]-1, +m[3]); return DAY[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate(); }
+  m = /^(\d{1,2})\/(\d{1,2})$/.exec(s);
+  return m ? MON[+m[1]-1] + ' ' + +m[2] : '';
+}
 
 async function load(){
+  if (busy) return;
+  let row;
   try {
     const r = await fetch(SB + '/rest/v1/road_progress?id=eq.' + RID + '&select=done,dates', {headers: H});
-    const [row] = await r.json();
-    if (row && row.done !== st.done){ st = {done: row.done, dates: row.dates || {}}; save(); render(); }
-  } catch(e) {}
+    [row] = await r.json();
+  } catch(e) { return; }
+  const first = firstLoad; firstLoad = false;
+  if (!row) return;
+  if (EDIT){
+    if (row.done !== st.done){ st = {done: row.done, dates: row.dates || {}}; save(); render(); }
+    return;
+  }
+  if (first && !Number.isInteger(seen)){
+    st = {done: row.done, dates: row.dates || {}}; save(); render();
+    seen = row.done; lset(SEENK, seen);
+    if (row.done >= TOTAL){ welcomeDone(); finale(); }
+    else if (row.done > 0){ show('<div class="big">' + row.done + '</div><h2>Mike\'s on the road!</h2><p>' + row.done + ' treatments down, ' + (TOTAL - row.done) + ' to go. Every check mark is one he finished.</p>' + cheerBtns()); burst(120); }
+    return;
+  }
+  if (row.done > st.done) return catchUp(st.done, row);
+  st = {done: row.done, dates: row.dates || {}}; save(); render();
+  seen = row.done; lset(SEENK, seen);
+}
+function welcomeDone(){
+  show('<div class="big">40</div><h2>Mike did it!</h2><p>All 40 treatments are in the rear view mirror. The road is open for spring.</p>' + cheerBtns('Celebrate with Mike'));
+}
+function cheerBtns(label){ return '<button class="btn" data-a="cheer">' + (label || 'Cheer Mike on') + '</button><button class="btn alt" data-a="ok">Close</button>'; }
+async function catchUp(from, row){
+  busy = true; hide();
+  st.dates = row.dates || {};
+  const n = row.done - from, gap = n <= 5 ? 700 : Math.max(120, Math.round(2600 / n));
+  await sleep(500);
+  for (let k = from + 1; k <= row.done; k++){
+    st.done = k; render(true);
+    burst([10,20,30,35].includes(k) ? 200 : (n <= 5 ? 70 : 25));
+    await sleep(gap);
+  }
+  save(); seen = row.done; lset(SEENK, seen); busy = false;
+  if (row.done >= TOTAL){ welcomeDone(); finale(); return; }
+  const ks = []; for (let k = from + 1; k <= row.done; k++) ks.push(k);
+  const ms = ks.filter(k => [20,30,35].includes(k)).pop();
+  const head = n === 1 ? 'Mike finished #' + ks[0] + '!' : n + ' more since your last visit!';
+  const extra = ms === 20 ? ' He passed the halfway mark!' : ms === 30 ? ' He passed 30!' : ms === 35 ? ' Final five!' : '';
+  const shown = ks.slice(-5).reverse();
+  const list = '<ul class="dates">' + shown.map(k => '<li><b>#' + k + '</b><span>' + esc(fmtDate(st.dates[k]) || 'Done') + '</span></li>').join('') + (n > 5 ? '<li><span>and ' + (n - 5) + ' more</span></li>' : '') + '</ul>';
+  show('<h2>' + esc(head) + '</h2><p>' + (TOTAL - row.done) + ' to go.' + extra + '</p>' + list + cheerBtns());
 }
 async function push(prev){
   try {
@@ -179,7 +253,7 @@ function msg(n){
   if (left < 10) return ['Single digits!', left + ' to go. ' + pick(lines, n)];
   return ['Accomplished!', pick(lines, n) + ' ' + left + ' to go.'];
 }
-const today = () => { const d = new Date(); return (d.getMonth()+1) + '/' + d.getDate(); };
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
 
 function render(pop){
   const n = st.done, left = TOTAL - n, fin = n >= TOTAL;
@@ -204,7 +278,7 @@ function render(pop){
     const done = k <= n, next = k === n + 1 && EDIT, last = done && k === n && EDIT;
     const cls = 'cell' + (done ? ' done' : '') + (next ? ' next' : '') + (last ? ' last' : '') + (k % 10 === 0 ? ' ms' : '') + (!done && !next ? ' todo' : '') + (pop && k === n ? ' pop' : '');
     const lab = done ? 'Treatment ' + k + ' done' : next ? 'Mark treatment ' + k + ' done' : 'Treatment ' + k;
-    return '<button role="listitem" class="' + cls + '" data-k="' + k + '" aria-label="' + lab + '"' + (next || last ? '' : ' tabindex="-1"') + '>' +
+    return '<button role="listitem" class="' + cls + '" data-k="' + k + '" aria-label="' + lab + '"' + (next || done ? '' : ' tabindex="-1"') + '>' +
       (done ? check + '<span>' + k + '</span>' : k + (next ? '<em>TAP</em>' : '')) + '</button>';
   }).join('');
   if (V === 'C') drawPath();
@@ -247,13 +321,15 @@ function complete(k){
 function askUndo(k){ show('<h2>Undo number ' + k + '?</h2><p>Only if it was tapped by mistake.</p><button class="btn" data-a="undo">Yes, undo it</button><button class="btn alt" data-a="ok">No, keep it</button>'); }
 
 $('grid').addEventListener('click', e => {
-  const b = e.target.closest('.cell'); if (!b || !EDIT) return;
+  const b = e.target.closest('.cell'); if (!b || busy) return;
   const k = +b.dataset.k;
-  if (k === st.done + 1) complete(k);
-  else if (k === st.done && k > 0) askUndo(k);
+  if (EDIT && k === st.done + 1) complete(k);
+  else if (EDIT && k === st.done && k > 0) askUndo(k);
+  else if (k <= st.done){ const d = fmtDate(st.dates[k]); show('<div class="big">' + k + '</div><h2>' + (d ? 'Finished ' + esc(d) : 'Done!') + '</h2><p>' + esc(pick(lines, k)) + '</p><button class="btn" data-a="ok">Close</button>'); }
 });
 $('veil').addEventListener('click', e => {
   const a = e.target.closest('[data-a]');
+  if (a && a.dataset.a === 'cheer'){ cheer(a); return; }
   if (a && a.dataset.a === 'copy'){ e.stopPropagation(); navigator.clipboard.writeText(VIEWURL).then(() => { a.textContent = 'Copied!'; }, () => { a.textContent = 'Copy failed'; }); return; }
   if (a && a.dataset.a === 'undo'){ const prev = JSON.parse(JSON.stringify(st)); delete st.dates[st.done]; st.done--; save(); render(); push(prev); }
   if (a || e.target === $('veil')) hide();
@@ -264,6 +340,66 @@ $('share').addEventListener('click', async () => {
   try { if (navigator.share) { await navigator.share(data); return; } } catch(e) { if (e.name === 'AbortError') return; }
   show('<h2>Share it</h2><p>Send this link to family and friends. They can watch the progress but can\'t change anything.</p><p style="word-break:break-all;color:var(--ink)">' + esc(VIEWURL) + '</p><button class="btn" data-a="copy">Copy link</button><button class="btn alt" data-a="ok">Close</button>');
 });
+
+/* cheers */
+const heartSvg = c => '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.3 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.9 3.8 4.3 7.3C19.5 16.4 12 21 12 21z" fill="' + (c || '#ff6b8a') + '" stroke="#1f2a1c" stroke-width="1.6"/></svg>';
+let cs = null;
+function cheerText(c){
+  if (!c) return '';
+  if (c.today >= 2) return c.today + ' cheers today';
+  if (c.today === 1) return 'A cheer came in today';
+  if (c.total >= 2) return c.total + ' cheers so far';
+  if (c.total === 1) return 'First cheer is in';
+  return '';
+}
+function renderCheer(bump){
+  const t = cheerText(cs);
+  if (EDIT){
+    $('cheer').innerHTML = t ? '<span class="cpill' + (bump ? ' bump' : '') + '">' + heartSvg() + esc(t) + '</span>' : '';
+  } else {
+    $('cheer').innerHTML = '<button class="cbtn" data-a="cheer">' + heartSvg('#fff') + 'Cheer Mike on</button>' + (t ? '<span class="csub">' + esc(t) + '</span>' : '');
+  }
+}
+async function loadCheers(){
+  try {
+    const r = await fetch(SB + '/rest/v1/rpc/road_cheer_stats', {method: 'POST', headers: H, body: JSON.stringify({p_id: RID})});
+    if (!r.ok) throw 0;
+    const c = await r.json(), prevTotal = cs ? cs.total : null;
+    cs = c; renderCheer(prevTotal !== null && c.total > prevTotal);
+    if (EDIT){
+      const was = lget(CHK);
+      if (Number.isInteger(was) && c.total > was && !$('veil').classList.contains('on')){
+        const nn = c.total - was;
+        show('<div class="big" style="text-shadow:5px 5px 0 #ff6b8a">' + nn + '</div><h2>' + (nn === 1 ? 'Someone cheered you on!' : nn + ' cheers came in!') + '</h2><p>Family and friends are following your road to spring.</p><button class="btn" data-a="ok">Thanks, everyone</button>');
+        hearts(window.innerWidth / 2, window.innerHeight / 2, 10);
+      }
+      lset(CHK, c.total);
+    }
+  } catch(e) {}
+}
+function hearts(x, y, n){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < n; i++){
+    const h = document.createElement('div');
+    h.className = 'heart'; h.innerHTML = heartSvg(['#ff6b8a','#ff8a1f','#ffc53d'][i % 3]);
+    h.style.left = (x - 13 + (Math.random() - .5) * 40) + 'px'; h.style.top = (y - 13) + 'px';
+    h.style.setProperty('--dx', ((Math.random() - .5) * 120) + 'px');
+    h.style.animationDelay = (i * 60) + 'ms';
+    document.body.appendChild(h); setTimeout(() => h.remove(), 2400);
+  }
+}
+let lastCheer = 0;
+async function cheer(btn){
+  const now = Date.now(); if (now - lastCheer < 1500) return; lastCheer = now;
+  const r0 = btn.getBoundingClientRect(); hearts(r0.left + r0.width/2, r0.top, 8);
+  const was = btn.innerHTML; btn.textContent = 'Cheer sent!';
+  setTimeout(() => { if (btn.isConnected) btn.innerHTML = was; }, 1800);
+  try {
+    const r = await fetch(SB + '/rest/v1/rpc/road_cheer', {method: 'POST', headers: H, body: JSON.stringify({p_id: RID})});
+    if (r.ok){ cs = await r.json(); setTimeout(() => renderCheer(true), 1800); }
+  } catch(e) {}
+}
+$('cheer').addEventListener('click', e => { const b = e.target.closest('[data-a="cheer"]'); if (b) cheer(b); });
 
 /* confetti */
 const cv = $('fx'), ctx = cv.getContext('2d');
@@ -294,10 +430,13 @@ function tick(t){
 }
 
 render();
+renderCheer();
+loadCheers();
+setInterval(loadCheers, 60000);
 if (document.fonts) document.fonts.ready.then(() => { if (V === 'C') drawPath(); });
 load();
 setInterval(load, 60000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden){ load(); loadCheers(); } });
 }
 </script>
 </body>
