@@ -165,9 +165,9 @@ async function push(prev){
 }
 
 const check = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const lines = ['One more behind you.','Another one in the books.','Steady and strong, Mike.','Chipping away at it.','That is how it is done.','Nice work today.','Keep rolling.','One step closer to spring.','Proud of you, Mike.','Look at that progress.','You showed up again.','Mile marker passed.'];
+const lines = ['Another one in the rear view mirror.','One more behind you.','Another one in the books.','Steady and strong, Mike.','Chipping away at it.','That is how it is done.','Nice work today.','Keep rolling.','One step closer to spring.','Proud of you, Mike.','Look at that progress.','You showed up again.','Mile marker passed.'];
 const buttons = ['Keep rolling','Onward','On to the next one',"Let's ride",'Back on the road'];
-const notes = [l => l + ' to go. Home stretch.', l => 'Only ' + l + ' left.', l => l + ' more and the road opens up.', l => 'Down to ' + l + '. Spring is coming.', l => l + ' to go. The snow is melting.', l => 'Just ' + l + ' more miles of road.', l => l + ' left. Keep that throttle steady.'];
+const notes = [l => l + ' to go. Home stretch.', l => 'Only ' + l + ' left.', l => l + ' more and the road opens up.', l => 'Down to ' + l + '. Spring is coming.', l => l + ' to go. The snow is melting.', l => 'Just ' + l + ' more miles of road.', l => l + ' left. Keep that throttle steady.', l => (TOTAL - l) + ' in the rear view mirror. ' + l + ' to go.'];
 const earlyNotes = [l => l + ' to go.', l => l + ' left on the road.', l => 'One at a time. ' + l + ' to go.'];
 
 function msg(n){
@@ -192,7 +192,7 @@ function render(pop){
   $('marker').style.left = pct + '%';
   $('marker').textContent = n;
   $('note').textContent = fin ? 'Riding season is yours.' : left === 1 ? 'One to go. You can see the sun.' : pick(n >= TOTAL/2 ? notes : earlyNotes, n)(left);
-  $('hint').textContent = fin ? 'Every single one. Well done, Mike.' : EDIT ? 'Tap the glowing circle after each treatment.' : 'Cheering Mike on, one treatment at a time.';
+  $('hint').textContent = fin ? 'All 40 in the rear view mirror. Well done, Mike.' : EDIT ? 'Tap the glowing circle after each treatment.' : 'Cheering Mike on, one treatment at a time.';
   $('share').hidden = !EDIT;
   document.querySelectorAll('.bloom').forEach(g => g.style.opacity = Math.min(1, n / TOTAL * 1.4));
   const order = Array.from({length: TOTAL}, (_, i) => {
@@ -236,7 +236,7 @@ function complete(k){
   const prev = JSON.parse(JSON.stringify(st));
   st.done = k; st.dates[k] = today(); save(); render(true); push(prev);
   if (k === TOTAL){
-    show('<div class="big">40</div><h2>You did it, Mike!</h2><p>Every treatment, done. The road is open. Enjoy the ride this spring.</p><button class="btn" data-a="ok">Enjoy the ride</button>');
+    show('<div class="big">40</div><h2>You did it, Mike!</h2><p>All 40 treatments are in the rear view mirror. The road is open. Enjoy the ride this spring.</p><button class="btn" data-a="ok">Enjoy the ride</button>');
     finale();
   } else {
     const [h, p] = msg(k);
